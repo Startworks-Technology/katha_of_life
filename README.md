@@ -45,6 +45,7 @@ Gallery photos in `images/gallery/` are from [Unsplash](https://unsplash.com/lic
 - new-mother.jpg: https://unsplash.com/photos/a-happy-mother-holding-her-cute-baby-vWiBKrKRM1o
 
 Article photos in `images/articles/` (free licences):
+- increase-milk-supply.jpg: cropped from mother-baby-bonding.jpg (Unsplash, link above)
 - good-latch.jpg: https://unsplash.com/photos/baby-with-wide-eyes-looking-upward-EgtLW0teNyg
 - enough-breast-milk.jpg: https://www.pexels.com/photo/32830547/
 - true-vs-false-labour.jpg: https://www.pexels.com/photo/21792124/

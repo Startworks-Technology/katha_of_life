@@ -8,6 +8,25 @@
 // =====================================================
 const ARTICLES = [
   {
+    "slug": "increase-breast-milk-supply",
+    "title": "How to Increase Your Breast Milk Supply",
+    "category": "Breastfeeding",
+    "summary": "Four simple tips from Dr. Monica to increase your breast milk supply: feed often, keep the night feeds, empty your breasts well and stay hydrated.",
+    "image": "images/articles/increase-milk-supply.jpg",
+    "course": "breastfeeding",
+    "date": "2026-12-27",
+    "body": [
+      "## 1. Feed often",
+      "Like, literally very often!",
+      "## 2. Don't skip night feeds",
+      "Especially if you plan to breastfeed exclusively. I know it's tiring and frustrating, but trust me, it will help boost your supply.",
+      "## 3. Empty your breasts well",
+      "The more milk you remove, the more your body makes.",
+      "## 4. Stay hydrated",
+      "Keep a water bottle nearby and drink whenever you're thirsty."
+    ]
+  },
+  {
     "slug": "good-latch",
     "title": "Getting a Good Latch: A Simple Step-by-Step Guide for New Mothers",
     "category": "Breastfeeding",
@@ -112,4 +131,4 @@ const ARTICLES = [
 ];
 
 const articleUrl = (a) => `article-${a.slug}.html`;
-const readMins = (a) => Math.max(2, Math.round(a.body.join(" ").split(/\s+/).length / 200));
+const readMins = (a) => Math.max(1, Math.round(a.body.join(" ").split(/\s+/).length / 200));
