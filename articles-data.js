@@ -12,7 +12,7 @@ const ARTICLES = [
     "title": "How to Increase Your Breast Milk Supply",
     "category": "Breastfeeding",
     "summary": "Four simple tips from Dr. Monica to increase your breast milk supply: feed often, keep the night feeds, empty your breasts well and stay hydrated.",
-    "image": "images/articles/increase-milk-supply.jpg",
+    "image": "images/articles/breastfeeding-newborn.jpg",
     "course": "breastfeeding",
     "date": "2026-12-27",
     "body": [
