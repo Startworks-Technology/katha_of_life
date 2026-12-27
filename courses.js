@@ -11,6 +11,11 @@ const EMAIL = "thekathaofyours.7@gmail.com";
 //  After editing, run:  node tools/build-pages.js   (rebuilds the course + article pages)
 //
 //  slug:       short id used in the page link (no spaces)
+//  heading:    big heading on the course page
+//  seoTitle:   title shown on Google (keep under 60 letters)
+//  seoDesc:    description shown on Google (keep under 155 letters)
+//  faqs:       common questions on the course page (q = question, a = answer)
+//              {price} {oldPrice} {schedule} are filled in from the details below
 //  stage:      pregnancy | birth | baby   (home page filter buttons)
 //  badge:      small label on the card picture (optional)
 //  featured:   true gives the card a highlight border
@@ -24,6 +29,16 @@ const COURSES = [
     slug: "early-pregnancy",
     workload: "PT3H", // total class time (for Google)
     title: "Early Pregnancy",
+    heading: "Online Early Pregnancy Class in English & Telugu",
+    seoTitle: "Online Pregnancy Class in Telugu & English | Katha of Life",
+    seoDesc: "Live online early pregnancy class with Dr. Monica, in English & Telugu. Nutrition, scans, baby's growth and warning signs. {price} incl. GST.",
+    faqs: [
+      { q: "Who should join the Early Pregnancy class?", a: "Anyone who wants to know what pregnancy looks like. It is for both first-time and second-time mothers." },
+      { q: "When is the class held?", a: "{schedule}. Message us on WhatsApp to book a seat in the next batch." },
+      { q: "Will I learn what to eat during pregnancy?", a: "Yes. The class covers diets and the nutrition needed to nourish mother and baby. If your doctor has given you a special diet, please continue to follow it." },
+      { q: "Can my husband join the class with me?", a: "Yes. The price is {price} per registered email, so you can attend alone, as a couple or with family. The class also covers the partner's role." },
+      { q: "Does this class replace my doctor visits?", a: "No. The class is educational and works alongside your doctor. It explains why consultations and scans are important, and which signs mean you should visit the hospital without delay." },
+    ],
     image: "images/courses/early-pregnancy.jpg",
     stage: "pregnancy", stageLabel: "Pregnancy",
     short: "Confirmation of pregnancy, nutrition, bonding with your baby and much more.",
@@ -60,6 +75,17 @@ const COURSES = [
     slug: "breastfeeding",
     workload: "PT2H30M", // total class time (for Google)
     title: "Breastfeeding",
+    heading: "Online Breastfeeding Class in English & Telugu",
+    seoTitle: "Breastfeeding Class Online: Telugu & English | Katha of Life",
+    seoDesc: "Live online breastfeeding class with Dr. Monica (ACLP), in English & Telugu. Latch, positions, milk supply and pumping. {price} incl. GST.",
+    faqs: [
+      { q: "When should I take a breastfeeding class?", a: "In the 3rd trimester, before your baby arrives. New mothers can join too." },
+      { q: "My baby is already born and feeding is difficult. Can I still join?", a: "Yes. The class covers latching, feeding positions, and how to prevent and manage breastfeeding challenges. If your baby is not feeding well or you feel unwell, please contact your doctor straight away." },
+      { q: "Does the class cover low milk supply?", a: "Yes. You will learn about increasing milk supply, how to tell if your baby is getting enough milk, and tracking your baby's weight." },
+      { q: "Will I learn about pumping and storing breast milk?", a: "Yes. Hand expression, pumping and milk storage are all part of the class." },
+      { q: "Who teaches the class?", a: "Dr. Monica, a certified Advanced Lactation Professional (ACLP) from Begin Ed and an internationally certified Childbirth Educator (CCCE, CAPPA)." },
+      { q: "How much does the breastfeeding class cost?", a: "{price}, inclusive of GST. The price is per registered email, so your partner or family can attend with you." },
+    ],
     image: "images/courses/breastfeeding.jpg",
     stage: "baby", stageLabel: "Lactation",
     badge: "Most popular",
@@ -100,6 +126,17 @@ const COURSES = [
     slug: "labour-management",
     workload: "PT5H", // total class time (for Google)
     title: "Labour Management Session",
+    heading: "Online Labour Management Class in English & Telugu",
+    seoTitle: "Online Labour & Childbirth Classes | Katha of Life",
+    seoDesc: "Prepare for labour with Dr. Monica, live in English & Telugu. Breathing, positions, pain relief and partner support. 2 sessions, {price} incl. GST.",
+    faqs: [
+      { q: "When should I start childbirth classes?", a: "You can join the Labour Management course from the 5th month of pregnancy onwards." },
+      { q: "Is it useful for a second pregnancy?", a: "Yes. The course is also for second-time mothers." },
+      { q: "Does the course cover C-section and epidural?", a: "Yes. It covers both vaginal birth and C-section, along with medical interventions, epidural pain relief and episiotomy." },
+      { q: "Can my husband attend with me?", a: "Yes. The price is per registered email, so you can attend as a couple. Day 2 covers how a partner can support you physically and emotionally." },
+      { q: "What are the class days and timings?", a: "The course is 2 sessions of 2 hrs 30 min each. {schedule}." },
+      { q: "How much does the course cost?", a: "{price} for both sessions, inclusive of GST." },
+    ],
     image: "images/courses/labour-management.jpg",
     stage: "birth", stageLabel: "Labour",
     short: "Breathing, positions, comfort measures and partner support so you can work with your body during labour.",
@@ -149,6 +186,16 @@ const COURSES = [
     slug: "labour-and-breastfeeding",
     workload: "PT9H",
     title: "Labour Management + Breastfeeding",
+    heading: "Labour Management + Breastfeeding: Online Classes in English & Telugu",
+    seoTitle: "Online Birth & Breastfeeding Classes | Katha of Life",
+    seoDesc: "3-day online programme with Dr. Monica in English & Telugu: two days on labour and one on breastfeeding. {price} instead of {oldPrice}.",
+    faqs: [
+      { q: "What is included in the 3-day programme?", a: "Day 1 and Day 2 cover labour and birth. Day 3 covers breastfeeding. You get the topics of both the Labour Management course and the Breastfeeding class." },
+      { q: "How much do I save by booking both together?", a: "The programme is {price}. Booking the two courses separately costs {oldPrice}." },
+      { q: "Can my husband attend with me?", a: "Yes. The programme is for pregnant mothers and birth partners. The price is per registered email, so you can attend as a couple." },
+      { q: "Does it cover C-section as well as normal delivery?", a: "Yes. It covers both vaginal birth and C-section, and also when to go to the hospital, pain relief and the first hour after birth." },
+      { q: "When is the next batch?", a: "Message us on WhatsApp in English or Telugu and we will share the next batch dates." },
+    ],
     image: "images/courses/labour-and-breastfeeding.jpg",
     stage: "birth", stageLabel: "Complete programme",
     badge: "Best value · Save ₹500", featured: true,

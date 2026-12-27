@@ -27,12 +27,21 @@ function bookButtons(c, extraClass = "") {
     </a>`).join("");
 }
 
+// Fills {price}, {oldPrice} and {schedule} in the SEO text and the questions
+function fillText(c, s) {
+  return s
+    .replace(/\{price\}/g, rupees(c.price))
+    .replace(/\{oldPrice\}/g, c.oldPrice ? rupees(c.oldPrice) : "")
+    .replace(/\{schedule\}/g, c.schedule.map((x) => `${x.label}: ${x.text}`).join(". "));
+}
+function escHtml(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
 function renderCourse(c) {
 
   addSeo(c);
   $("cd-crumb").textContent = c.title;
   $("cd-stage").textContent = c.stageLabel;
-  $("cd-title").textContent = c.title;
+  $("cd-title").textContent = c.heading;
   $("cd-short").textContent = c.short;
   $("cd-img").src = c.image;
   $("cd-img").alt = c.title;
@@ -67,6 +76,13 @@ function renderCourse(c) {
       <ol class="cd-list">${block.items.map((it) => `<li>${it}</li>`).join("")}</ol>
     </article>`).join("");
 
+  // Common questions (same text goes to Google in addSeo)
+  $("cd-faqs").innerHTML = c.faqs.map((f, i) => `
+    <details class="faq-item"${i === 0 ? " open" : ""}>
+      <summary>${escHtml(f.q)}</summary>
+      <p>${escHtml(fillText(c, f.a))}</p>
+    </details>`).join("");
+
   // Other courses
   $("cd-more").innerHTML = COURSES.filter((o) => o.slug !== c.slug).map((o) => `
     <a class="cd-mini" href="${courseUrl(o)}">
@@ -87,8 +103,8 @@ function setMeta(attr, key, value) {
 }
 function addSeo(c) {
   const url = SITE + courseUrl(c);
-  const title = `${c.title} Class Online (English & Telugu) | Katha of Life`;
-  const desc = `${c.title} by Dr. Monica: ${c.short} ${c.duration}, ${c.mode}, ${c.languages.join(" & ")}. ${rupees(c.price)} incl. GST.`;
+  const title = c.seoTitle;
+  const desc = fillText(c, c.seoDesc);
   document.title = title;
   document.getElementById("canonical").href = url;
   setMeta("name", "description", desc);
@@ -129,6 +145,15 @@ function addSeo(c) {
           { "@type": "ListItem", "position": 2, "name": "Courses", "item": SITE + "#courses" },
           { "@type": "ListItem", "position": 3, "name": c.title, "item": url }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        "mainEntity": c.faqs.map((f) => ({
+          "@type": "Question",
+          "name": f.q,
+          "acceptedAnswer": { "@type": "Answer", "text": fillText(c, f.a) }
+        }))
       }
     ]
   };
